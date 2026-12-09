@@ -1,0 +1,248 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #050508;
+  color: #e7f6ff;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ── HUD ─────────────────────────────────────────────── */
+.hud {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  pointer-events: none;
+}
+
+.hud__panel {
+  pointer-events: auto;
+  width: 280px;
+  padding: 16px 18px;
+  border: 1px solid rgba(61, 232, 255, 0.18);
+  border-radius: 12px;
+  background: rgba(8, 10, 18, 0.55);
+  backdrop-filter: blur(10px);
+}
+
+.hud__title {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #ffd98a;
+}
+
+.hud__gesture {
+  font-size: 18px;
+  font-weight: 600;
+  color: #6f7a88;
+  transition: color 0.2s;
+}
+
+.hud__gesture.is-live {
+  color: #3dffb0;
+  text-shadow: 0 0 12px rgba(61, 255, 176, 0.6);
+}
+
+.hud__meter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #8fa3b5;
+}
+
+.hud__meter-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(61, 232, 255, 0.12);
+  overflow: hidden;
+}
+
+.hud__meter-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #3de8ff, #3dffb0);
+  box-shadow: 0 0 8px rgba(61, 232, 255, 0.7);
+  transition: width 0.1s linear;
+}
+
+.hud__compass {
+  display: inline-block;
+  color: #3de8ff;
+  font-size: 14px;
+  text-shadow: 0 0 8px rgba(61, 232, 255, 0.8);
+  transition: transform 0.15s linear;
+}
+
+.hud__status {
+  margin: 6px 0 12px;
+  font-size: 12px;
+  color: #8fa3b5;
+}
+
+.hud__help {
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #b6c6d4;
+}
+
+.hud__help b {
+  color: #e7f6ff;
+  font-weight: 600;
+}
+
+.hud__actions,
+.hud__segment {
+  display: flex;
+  gap: 8px;
+}
+
+.hud__segment {
+  margin-bottom: 8px;
+  gap: 4px;
+}
+
+/* More specific than the shared button rule below, so four buttons fit on one row. */
+.hud__panel .hud__segment button {
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+.hud__segment button.is-active {
+  background: rgba(61, 255, 176, 0.2);
+  border-color: rgba(61, 255, 176, 0.7);
+  color: #3dffb0;
+}
+
+.hud__actions button,
+.hud__segment button {
+  flex: 1;
+  padding: 7px 10px;
+  border: 1px solid rgba(61, 232, 255, 0.35);
+  border-radius: 8px;
+  background: rgba(61, 232, 255, 0.08);
+  color: #d8f6ff;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.hud__actions button:hover,
+.hud__segment button:hover {
+  background: rgba(61, 232, 255, 0.18);
+  border-color: rgba(61, 232, 255, 0.6);
+}
+
+/* ── Picture-in-picture webcam preview ───────────────── */
+.pip {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 240px;
+  aspect-ratio: 4 / 3;
+  border: 1px solid rgba(61, 255, 176, 0.35);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 0 24px rgba(61, 255, 176, 0.15);
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.pip--visible {
+  opacity: 1;
+  transform: none;
+}
+
+.pip__video,
+.pip__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.pip__status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: #8fa3b5;
+}
+
+/* ── Pattern change toast ────────────────────────────── */
+.toast {
+  position: fixed;
+  top: 14%;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  font-size: 44px;
+  font-weight: 300;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: #e7fffb;
+  text-shadow:
+    0 0 18px rgba(61, 255, 176, 0.9),
+    0 0 42px rgba(61, 232, 255, 0.6);
+  animation: toast-flash 1.3s ease-out forwards;
+}
+
+@keyframes toast-flash {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.92);
+    filter: blur(6px);
+  }
+  15% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+    filter: blur(0);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+  }
+}
+
+@keyframes toast-fade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  15%,
+  70% {
+    opacity: 1;
+  }
+}
+
+/* No scaling, blur or drift for people who ask for reduced motion: a simple fade only. */
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation-name: toast-fade;
+  }
+}
