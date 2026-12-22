@@ -6,10 +6,15 @@ Make a fist and the blades collapse into a spinning vortex around your hand. Ope
 
 Everything runs in the browser. There is no backend, and webcam frames never leave your machine.
 
+## Preview
+
+![Sword Swarm running in mouse mode](./screenshots/sword-swarm.png)
+
 ---
 
 ## Contents
 
+- [Preview](#preview)
 - [Quick start](#quick-start)
 - [Controls](#controls)
 - [Tech stack and why](#tech-stack-and-why)
