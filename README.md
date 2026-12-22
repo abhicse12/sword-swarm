@@ -10,11 +10,25 @@ Everything runs in the browser. There is no backend, and webcam frames never lea
 
 ![Sword Swarm running in mouse mode](./screenshots/sword-swarm.png)
 
+### All formations
+
+| | |
+|:---:|:---:|
+| ![Vortex: swords in a spinning sphere](./screenshots/formations/vortex.jpg) | ![Halo: swords fanned into rings](./screenshots/formations/halo.jpg) |
+| ✊ **Vortex** (fist) | 🖐 **Halo** (open palm) |
+| ![Lance: swords in a column](./screenshots/formations/lance.jpg) | ![Idle: a tilted galaxy disc](./screenshots/formations/idle.jpg) |
+| ☝️ **Lance** (point) | **Idle** (no hand) |
+| ![Ocean: a rolling sheet of swords](./screenshots/formations/ocean.jpg) | ![Ripple: rings spreading out](./screenshots/formations/ripple.jpg) |
+| 🌊 **Ocean** (✌️ flow) | 💧 **Ripple** (✌️ flow) |
+| ![Dragon: a serpent of swords](./screenshots/formations/dragon.jpg) | ![Helix: a DNA double helix of swords](./screenshots/formations/helix.jpg) |
+| 🐉 **Dragon** (✌️ flow) | 🧬 **Helix** (✌️ flow) |
+
 ---
 
 ## Contents
 
 - [Preview](#preview)
+  - [All formations](#all-formations)
 - [Quick start](#quick-start)
 - [Controls](#controls)
 - [Tech stack and why](#tech-stack-and-why)
